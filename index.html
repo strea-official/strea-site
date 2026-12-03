@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STREA — YOUR LIVE, YOUR STAGE</title>
+<meta name="description" content="TikTok LIVE 방송 효과 · 위젯 프로그램 STREA">
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Unbounded';font-weight:900;src:url('unbounded-900.woff2') format('woff2')}
+:root{--cy:#25f4ee;--pk:#fe2c55;--m:#8d8d98}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#f4f4f7;font-family:"Noto Sans KR",sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px);pointer-events:none}
+.logo{position:relative;font-family:Unbounded,'Arial Black',sans-serif;font-weight:900;font-size:clamp(64px,16vw,160px);line-height:1;letter-spacing:.02em;color:#fff;
+  text-shadow:-.045em -.03em 0 var(--cy),.045em .03em 0 var(--pk)}
+/* 지직 효과 (앱 로고 B안과 같음): 평소엔 살짝 떨리다가 가끔 가로로 찢어지며 색이 튐 */
+.gl{display:inline-block;animation:gl-shake 3.2s infinite steps(1)}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;text-shadow:none;pointer-events:none;opacity:0}
+.gl::before{color:var(--cy);animation:gl-a 3.2s infinite steps(1)}
+.gl::after{color:var(--pk);animation:gl-b 3.2s infinite steps(1)}
+@keyframes gl-shake{
+  0%,100%{transform:none;text-shadow:-.045em -.03em 0 var(--cy),.045em .03em 0 var(--pk)}
+  8%{text-shadow:-.07em 0 0 var(--cy),.07em 0 0 var(--pk)}
+  9%{text-shadow:-.045em -.03em 0 var(--cy),.045em .03em 0 var(--pk)}
+  62%{transform:translateX(.02em) skewX(-6deg);text-shadow:-.11em 0 0 var(--cy),.09em .02em 0 var(--pk)}
+  64%{transform:translateX(-.03em);text-shadow:.06em 0 0 var(--cy),-.06em 0 0 var(--pk)}
+  66%{transform:none;text-shadow:-.045em -.03em 0 var(--cy),.045em .03em 0 var(--pk)}
+  85%{transform:translateY(-.01em);text-shadow:-.05em .02em 0 var(--cy),.05em -.02em 0 var(--pk)}
+  86%{transform:none;text-shadow:-.045em -.03em 0 var(--cy),.045em .03em 0 var(--pk)}
+}
+@keyframes gl-a{0%,61%,67%,100%{opacity:0}62%{opacity:.9;clip-path:inset(18% 0 58% 0);transform:translateX(-.09em)}64%{opacity:.9;clip-path:inset(62% 0 12% 0);transform:translateX(.07em)}}
+@keyframes gl-b{0%,61%,67%,100%{opacity:0}62%{opacity:.9;clip-path:inset(46% 0 30% 0);transform:translateX(.1em)}64%{opacity:.9;clip-path:inset(8% 0 74% 0);transform:translateX(-.06em)}65%{opacity:.9;clip-path:inset(78% 0 4% 0);transform:translateX(.04em)}}
+@media (prefers-reduced-motion:reduce){.gl,.gl::before,.gl::after{animation:none}}
+.tag{margin-top:22px;font-size:clamp(12px,2.4vw,16px);letter-spacing:.42em;color:#cfcfd6;text-align:center;padding-left:.42em}
+.tagko{margin-top:8px;font-size:13px;color:var(--m);letter-spacing:.2em}
+.btns{display:flex;gap:14px;margin-top:56px;flex-wrap:wrap;justify-content:center}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:16px;padding:16px 30px;border-radius:999px;min-width:190px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:#fff;color:#000;box-shadow:-3px -2px 0 var(--cy),3px 2px 0 var(--pk)}
+.btn.sub{background:transparent;color:#fff;border:1.5px solid #ffffff40}
+.btn.sub:hover{border-color:#fff}
+#gate{margin-top:26px;display:none;flex-direction:column;align-items:center;gap:12px;width:min(360px,100%)}
+#gate.on{display:flex}
+#gate p{margin:0;font-size:13px;color:var(--m);text-align:center;line-height:1.6}
+.row{display:flex;gap:8px;width:100%}
+#code{flex:1;min-width:0;background:#0d0d10;border:1.5px solid #2a2a33;border-radius:12px;color:#fff;font:inherit;font-size:17px;letter-spacing:.2em;text-transform:uppercase;padding:13px 14px;text-align:center;outline:none}
+#code:focus{border-color:var(--cy)}
+#go{border-radius:12px;min-width:0;padding:13px 18px}
+#msg{min-height:20px;font-size:13px}
+#msg.err{color:var(--pk)}#msg.ok{color:var(--cy)}
+footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11px;color:#55555f;letter-spacing:.05em}
+</style></head><body>
+
+<div class="logo gl" data-t="STREA">STREA</div>
+<div class="tag">YOUR LIVE, YOUR STAGE</div>
+<div class="tagko">나의 라이브, 나만의 무대</div>
+
+<div class="btns">
+  <a class="btn main" id="ask" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">💬 문의하기</a>
+  <button class="btn sub" id="dl">⬇ 다운로드</button>
+</div>
+
+<div id="gate">
+  <p>다운로드는 <b>발급받은 코드</b>가 있어야 해요.<br>코드가 없으면 「문의하기」로 연락 주세요.</p>
+  <div class="row"><input id="code" maxlength="20" placeholder="코드 입력" autocomplete="off" spellcheck="false"><button class="btn main" id="go">확인</button></div>
+  <div id="msg"></div>
+</div>
+
+<footer>Windows 10 · 11 PC 전용 · © STREA</footer>
+
+<script>
+// ⚙ 여기만 바꾸면 돼요
+const KAKAO_OPENCHAT = 'https://open.kakao.com/o/s14ozwZi'; // ← 카카오톡 오픈채팅방 주소
+const SUPABASE_URL = 'https://xskxlcfnyroxebdenjsn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_he_p1UAS7fdZlwcqBFL9Yg_ivAiwMxq'; // 공개 키 (앱에도 들어 있는 키)
+
+document.getElementById('ask').href = KAKAO_OPENCHAT;
+const gate = document.getElementById('gate'), code = document.getElementById('code'), msg = document.getElementById('msg');
+document.getElementById('dl').onclick = () => { gate.classList.add('on'); code.focus(); };
+const say = (t, k) => { msg.textContent = t; msg.className = k || ''; };
+async function check() {
+  const c = code.value.trim().toUpperCase();
+  if (!c) return say('코드를 입력해 주세요.', 'err');
+  say('확인 중…');
+  try {
+    // DB 함수: 코드가 맞으면 { ok: true } (쓴 횟수 +1) (STREA supabase/migrations/20261203120000_strea_download_codes.sql · 코드는 관리자 판 패널 「사용자 관리 → 다운로드 코드」에서 만듦)
+    const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/strea_download_link', {
+      method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: c }),
+    });
+    const d = await r.json();
+    if (!r.ok || !d || !d.ok) return say((d && d.message) || '코드가 맞지 않거나 사용할 수 없는 코드예요.', 'err');
+    // 최신 설치 파일 (GitHub 릴리스 공개 저장소)
+    const g = await (await fetch('https://api.github.com/repos/strea-official/strea-releases/releases/latest')).json();
+    const a = (g.assets || []).find((x) => /\.exe$/i.test(x.name));
+    if (!a) return say('설치 파일을 찾지 못했어요. 문의해 주세요.', 'err');
+    say('확인됐어요! ' + a.name + ' 다운로드를 시작해요.', 'ok');
+    location.href = a.browser_download_url;
+  } catch (e) { say('연결이 안 돼요. 잠시 뒤 다시 해 주세요.', 'err'); }
+}
+document.getElementById('go').onclick = check;
+code.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+</script>
+</body></html>
