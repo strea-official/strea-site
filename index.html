@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STREA — YOUR LIVE, YOUR STAGE</title>
-<meta name="description" content="TikTok LIVE 방송 효과 · 위젯 프로그램 STREA">
+<meta name="description" content="STREA — live effects and widgets for TikTok LIVE">
 <link rel="icon" href="icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Unbounded';font-weight:900;src:url('unbounded-900.woff2') format('woff2')}
 :root{--cy:#25f4ee;--pk:#fe2c55;--m:#8d8d98}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;color:#f4f4f7;font-family:"Noto Sans KR",sans-serif}
+html,body{margin:0;height:100%;background:#000;color:#f4f4f7;font-family:"Space Grotesk",system-ui,sans-serif}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;overflow:hidden}
 body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px);pointer-events:none}
 .logo{position:relative;font-family:Unbounded,'Arial Black',sans-serif;font-weight:900;font-size:clamp(64px,16vw,160px);line-height:1;letter-spacing:.02em;color:#fff;
@@ -57,7 +57,6 @@ footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11p
 
 <div class="logo gl" data-t="STREA">STREA</div>
 <div class="tag">YOUR LIVE, YOUR STAGE</div>
-<div class="tagko">나의 라이브, 나만의 무대</div>
 
 <div class="btns">
   <a class="btn main" id="ask" href="#" target="_blank" rel="noopener" style="text-decoration:none;text-align:center"><svg class="ic"><use href="#i-talk"/></svg>CONTACT</a>
@@ -65,12 +64,12 @@ footer{position:fixed;bottom:18px;left:0;right:0;text-align:center;font-size:11p
 </div>
 
 <div id="gate">
-  <p>다운로드는 <b>발급받은 코드</b>가 있어야 해요.<br>코드가 없으면 「CONTACT」로 연락 주세요.</p>
-  <div class="row"><input id="code" maxlength="20" placeholder="코드 입력" autocomplete="off" spellcheck="false"><button class="btn main" id="go">확인</button></div>
+  <p>Enter your <b>access code</b> to download.<br>No code yet? Tap CONTACT.</p>
+  <div class="row"><input id="code" maxlength="20" placeholder="ACCESS CODE" autocomplete="off" spellcheck="false"><button class="btn main" id="go">ENTER</button></div>
   <div id="msg"></div>
 </div>
 
-<footer>Windows 10 · 11 PC 전용 · © STREA</footer>
+<footer>FOR WINDOWS 10 · 11 PC &nbsp;·&nbsp; © STREA</footer>
 
 <script>
 // ⚙ 여기만 바꾸면 돼요
@@ -84,22 +83,22 @@ document.getElementById('dl').onclick = () => { gate.classList.add('on'); code.f
 const say = (t, k) => { msg.textContent = t; msg.className = k || ''; };
 async function check() {
   const c = code.value.trim().toUpperCase();
-  if (!c) return say('코드를 입력해 주세요.', 'err');
-  say('확인 중…');
+  if (!c) return say('Please enter your code.', 'err');
+  say('Checking…');
   try {
     // DB 함수: 코드가 맞으면 { ok: true } (쓴 횟수 +1) (STREA supabase/migrations/20261203120000_strea_download_codes.sql · 코드는 관리자 판 패널 「사용자 관리 → 다운로드 코드」에서 만듦)
     const r = await fetch(SUPABASE_URL + '/rest/v1/rpc/strea_download_link', {
       method: 'POST', headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_code: c }),
     });
     const d = await r.json();
-    if (!r.ok || !d || !d.ok) return say((d && d.message) || '코드가 맞지 않거나 사용할 수 없는 코드예요.', 'err');
+    if (!r.ok || !d || !d.ok) return say(({ wrong: 'Invalid code. Please check and try again.', used: 'This code has reached its download limit. Please contact us.', expired: 'This code has expired. Please contact us.', off: 'This code is no longer active. Please contact us.' })[d && d.reason] || 'Invalid code. Please check and try again.', 'err');
     // 최신 설치 파일 (GitHub 릴리스 공개 저장소)
     const g = await (await fetch('https://api.github.com/repos/strea-official/strea-releases/releases/latest')).json();
     const a = (g.assets || []).find((x) => /\.exe$/i.test(x.name));
-    if (!a) return say('설치 파일을 찾지 못했어요. 문의해 주세요.', 'err');
-    say('확인됐어요! ' + a.name + ' 다운로드를 시작해요.', 'ok');
+    if (!a) return say('Installer not found. Please contact us.', 'err');
+    say('Verified. Downloading ' + a.name + '…', 'ok');
     location.href = a.browser_download_url;
-  } catch (e) { say('연결이 안 돼요. 잠시 뒤 다시 해 주세요.', 'err'); }
+  } catch (e) { say('Connection failed. Please try again later.', 'err'); }
 }
 document.getElementById('go').onclick = check;
 code.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
